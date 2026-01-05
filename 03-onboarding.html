@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>03 - Developer Onboarding | Quipu Connect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            primary: '#3b82f6',
+                            dev: '#10b981',    // Emerald
+                            test: '#f59e0b',   // Amber
+                            prod: '#ef4444',   // Red
+                            git: '#f05033'     // Git Color
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #f8fafc; color: #1e293b; }
+        .mermaid { display: flex; justify-content: center; background: white; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; overflow-x: auto; }
+        .env-card { transition: all 0.3s ease; border-top-width: 4px; }
+        .env-card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .code-snippet {
+            background-color: #1e293b; color: #e2e8f0;
+            padding: 1rem; border-radius: 0.5rem;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-100">
+
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 backdrop-blur-md bg-opacity-90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <a href="index.html" class="flex items-center gap-2 group">
+                    <div class="bg-brand-dark h-8 w-8 rounded flex items-center justify-center text-white font-bold group-hover:bg-brand-primary transition-colors">Q</div>
+                </a>
+                <div class="h-6 w-px bg-slate-300"></div>
+                <div class="flex flex-col">
+                    <span class="text-xs text-slate-500 font-medium">Módulo 03</span>
+                    <span class="text-sm font-bold text-slate-800 leading-none">Developer Onboarding</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <a href="02-runbook.html" class="hidden md:flex text-sm font-medium text-slate-500 hover:text-brand-primary transition-colors items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    Anterior
+                </a>
+                <a href="04-strategy.html" class="bg-brand-primary hover:bg-blue-600 text-white text-xs px-4 py-2 rounded-full font-semibold transition-all shadow-sm flex items-center gap-2">
+                    Siguiente
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16 opacity-0 animate-fade-in-up">
+
+        <header class="text-center max-w-3xl mx-auto">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Estándares de Ingeniería</h1>
+            <p class="text-lg text-slate-500 leading-relaxed">
+                En Quipu Connect no improvisamos. Usamos un flujo de trabajo diseñado para <span class="text-slate-900 font-semibold">innovar rápido sin romper producción</span>. Esta guía alinea a todo el equipo desde el día 1.
+            </p>
+        </header>
+
+        <section>
+            <div class="flex items-center gap-3 mb-8 border-b border-slate-200 pb-4">
+                <span class="bg-slate-900 text-white text-xs font-bold px-2 py-1 rounded">01</span>
+                <h2 class="text-2xl font-bold text-slate-900">Los 3 Entornos Sagrados</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden env-card border-t-brand-dev">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="font-bold text-brand-dev text-lg flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                                DEV
+                            </h3>
+                            <span class="text-xs font-mono bg-emerald-50 text-emerald-700 px-2 py-1 rounded border border-emerald-100">local/dev.*</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-6">Tu zona de guerra diaria. Aquí se escribe código, se rompen cosas y se prueban ideas nuevas.</p>
+                        <ul class="text-sm space-y-3">
+                            <li class="flex items-center gap-2 text-slate-700"><span class="text-brand-dev">✓</span> <strong>Errores:</strong> Permitidos</li>
+                            <li class="flex items-center gap-2 text-slate-700"><span class="text-brand-dev">✓</span> <strong>Datos:</strong> Mock / Falsos</li>
+                            <li class="flex items-center gap-2 text-slate-700"><span class="text-brand-dev">✓</span> <strong>Acceso:</strong> Equipo interno</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden env-card border-t-brand-test">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="font-bold text-brand-test text-lg flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                TEST
+                            </h3>
+                            <span class="text-xs font-mono bg-amber-50 text-amber-700 px-2 py-1 rounded border border-amber-100">test.*</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-6">El espejo de la realidad (Staging). Validamos que todo funcione antes de impactar al negocio.</p>
+                        <ul class="text-sm space-y-3">
+                            <li class="flex items-center gap-2 text-slate-700"><span class="text-brand-test">!</span> <strong>Objetivo:</strong> QA Funcional</li>
+                            <li class="flex items-center gap-2 text-slate-700"><span class="text-brand-test">!</span> <strong>Datos:</strong> Sanitizados</li>
+                            <li class="flex items-center gap-2 text-slate-700"><span class="text-brand-test">!</span> <strong>Acceso:</strong> Restringido (CF Access)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden env-card border-t-brand-prod">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="font-bold text-brand-prod text-lg flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                                PROD
+                            </h3>
+                            <span class="text-xs font-mono bg-red-50 text-red-700 px-2 py-1 rounded border border-red-100">sistema.*</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-6">Donde ocurre el negocio real. Sagrado e inmutable sin un proceso formal de Merge.</p>
+                        <ul class="text-sm space-y-3">
+                            <li class="flex items-center gap-2 text-slate-700"><span class="text-brand-prod">✕</span> <strong>Cambios:</strong> Solo vía Pull Request</li>
+                            <li class="flex items-center gap-2 text-slate-700"><span class="text-brand-prod">✕</span> <strong>Usuarios:</strong> Clientes Reales</li>
+                            <li class="flex items-center gap-2 text-slate-700"><span class="text-brand-prod">✕</span> <strong>Logs:</strong> Monitor 24/7</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 flex items-start gap-4 bg-slate-100 p-4 rounded-lg border-l-4 border-slate-400 text-sm text-slate-600">
+                <svg class="w-6 h-6 text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <p><strong>Nota del Arquitecto:</strong> Jamás uses datos reales de clientes en DEV. Si necesitas probar con volumen, usa scripts de "seeding" o datos anonimizados. Cumplir con la privacidad de datos empieza en tu localhost.</p>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start pt-8 border-t border-slate-200">
+            
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="bg-slate-900 text-white text-xs font-bold px-2 py-1 rounded">02</span>
+                    <h3 class="text-2xl font-bold text-slate-900">Git Flow Professional</h3>
+                </div>
+                
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="mermaid">
+                        gitGraph
+                            commit id: "v1.0-init"
+                            branch develop
+                            checkout develop
+                            commit id: "base"
+                            branch feature/login
+                            checkout feature/login
+                            commit id: "ui-form"
+                            commit id: "api-conn"
+                            checkout develop
+                            merge feature/login id: "PR-Merged"
+                            branch feature/dash
+                            checkout feature/dash
+                            commit id: "charts"
+                            checkout develop
+                            merge feature/dash
+                            checkout main
+                            merge develop tag: "v1.1"
+                    </div>
+                    <p class="text-center text-xs text-slate-400 mt-4 font-mono">Diagrama de flujo de ramas estándar</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-xl border border-slate-200 shadow-sm">
+                <h4 class="font-bold text-slate-900 mb-6 flex items-center gap-2 text-lg">
+                    <svg class="w-6 h-6 text-brand-git" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                    Reglas de Oro del Repositorio
+                </h4>
+                
+                <ul class="space-y-6">
+                    <li class="flex gap-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-red-100 flex items-center justify-center text-red-600 font-bold text-sm">1</div>
+                        <div>
+                            <strong class="block text-slate-900 text-sm mb-1">Main es Sagrado</strong>
+                            <p class="text-sm text-slate-500">Prohibido hacer <code>git push origin main</code> directo. Main siempre debe representar código estable en producción.</p>
+                        </div>
+                    </li>
+                    <li class="flex gap-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-sm">2</div>
+                        <div>
+                            <strong class="block text-slate-900 text-sm mb-1">Todo es un Pull Request (PR)</strong>
+                            <p class="text-sm text-slate-500">Para llevar código de una Feature a Develop, o de Develop a Main, se requiere aprobación de un peer.</p>
+                        </div>
+                    </li>
+                    <li class="flex gap-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-sm">3</div>
+                        <div>
+                            <strong class="block text-slate-900 text-sm mb-2">Nomenclatura Standard</strong>
+                            <div class="code-snippet">
+git checkout -b feature/nueva-funcionalidad
+git checkout -b bugfix/login-error
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-8 md:p-12 text-white relative overflow-hidden shadow-2xl">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+            <div class="absolute -bottom-8 -left-8 w-64 h-64 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+
+            <div class="relative z-10">
+                <div class="flex flex-col md:flex-row gap-8 items-center">
+                    <div class="flex-1">
+                        <h3 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                            🚀 Impacto Profesional
+                        </h3>
+                        <p class="text-slate-300 mb-6 leading-relaxed">
+                            Este flujo de trabajo no es burocracia; es madurez técnica. Al adoptar este modelo, estás validando competencias de alto nivel (Seniority) para tu carrera en ingeniería de software.
+                        </p>
+                        
+                        <div class="inline-flex items-center gap-2 bg-white/10 px-4 py-2 rounded-lg border border-white/10 text-sm font-mono text-blue-200">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            Skill Unlocked: CI/CD Workflow Architect
+                        </div>
+                    </div>
+                    
+                    <div class="w-full md:w-auto bg-black/30 p-6 rounded-xl border border-white/10 backdrop-blur-sm">
+                        <p class="font-mono text-xs text-slate-400 mb-2">// Resume Bullet Point</p>
+                        <p class="font-mono text-sm text-green-400">
+                            "Diseño e implementación de flujos de trabajo profesionales con GitHub Flow, separación estricta de entornos (DEV/TEST/PROD) y estrategias de despliegue seguro."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4 pt-10 border-t border-slate-200">
+            <a href="02-runbook.html" class="flex items-center gap-3 px-6 py-3 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-brand-primary transition-colors group">
+                <svg class="w-5 h-5 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                <div class="text-left">
+                    <span class="block text-xs text-slate-400">Anterior</span>
+                    <span class="font-bold">Runbook Técnico</span>
+                </div>
+            </a>
+            
+            <a href="04-strategy.html" class="flex items-center gap-3 px-6 py-3 rounded-lg bg-slate-900 text-white hover:bg-brand-primary transition-colors shadow-lg hover:shadow-xl group">
+                <div class="text-right">
+                    <span class="block text-xs text-slate-400 group-hover:text-blue-200">Siguiente</span>
+                    <span class="font-bold">Estrategia & Roadmap</span>
+                </div>
+                <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+        </div>
+
+    </main>
+
+    <footer class="text-center text-slate-400 text-sm py-8 mt-6 bg-slate-50 border-t border-slate-200">
+        <p>&copy; 2025 Quipu Connect Engineering. Documento de uso interno.</p>
+    </footer>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#e2e8f0',
+                edgeLabelBackground: '#ffffff',
+                tertiaryColor: '#f1f5f9',
+                fontFamily: 'JetBrains Mono',
+                git0: '#f05033',
+                git1: '#3b82f6',
+                git2: '#10b981'
+            },
+            gitGraph: {
+                showCommitLabel: false,
+                mainBranchName: 'main'
+            }
+        });
+    </script>
+</body>
+</html>

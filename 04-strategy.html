@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>04 - Estrategia & Roadmap | Quipu Connect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            primary: '#3b82f6',
+                            accent: '#6366F1',
+                            success: '#10B981',
+                            warning: '#f59e0b'
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #f8fafc; color: #1e293b; }
+        .mermaid { display: flex; justify-content: center; }
+        .roadmap-line {
+            position: absolute; left: 24px; top: 0; bottom: 0; width: 2px;
+            background: #e2e8f0; z-index: 0;
+        }
+        @media (min-width: 768px) {
+            .roadmap-line { left: 50%; transform: translateX(-50%); }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-100">
+
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 backdrop-blur-md bg-opacity-90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <a href="index.html" class="flex items-center gap-2 group">
+                    <div class="bg-brand-dark h-8 w-8 rounded flex items-center justify-center text-white font-bold group-hover:bg-brand-primary transition-colors">Q</div>
+                </a>
+                <div class="h-6 w-px bg-slate-300"></div>
+                <div class="flex flex-col">
+                    <span class="text-xs text-slate-500 font-medium">Módulo 04</span>
+                    <span class="text-sm font-bold text-slate-800 leading-none">Estrategia & Roadmap</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <a href="03-onboarding.html" class="hidden md:flex text-sm font-medium text-slate-500 hover:text-brand-primary transition-colors items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    Anterior
+                </a>
+                <a href="index.html" class="bg-slate-900 hover:bg-brand-primary text-white text-xs px-4 py-2 rounded-full font-semibold transition-all shadow-sm flex items-center gap-2">
+                    Finalizar
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20 opacity-0 animate-fade-in-up">
+
+        <header class="text-center max-w-3xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-bold text-slate-600 mb-6">
+                <span class="w-2 h-2 rounded-full bg-brand-success animate-pulse"></span>
+                Plan Aprobado 2025
+            </div>
+            <h1 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">Arquitectura de Confianza</h1>
+            <p class="text-lg text-slate-500 leading-relaxed">
+                No vendemos servidores. Ofrecemos continuidad de negocio, seguridad de datos y una plataforma lista para escalar sin interrupciones.
+            </p>
+        </header>
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="glass-card p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 border-t-4 border-brand-primary bg-white shadow-sm">
+                <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-6 text-brand-primary">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">Seguridad sin Fricción</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">Protección Enterprise con Cloudflare. Datos blindados antes de llegar al servidor, sin complicar el acceso.</p>
+            </div>
+
+            <div class="glass-card p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 border-t-4 border-brand-accent bg-white shadow-sm">
+                <div class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center mb-6 text-brand-accent">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">Continuidad Operativa</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">Sistemas siempre disponibles. Separamos infraestructura crítica de apps de usuario para evitar caídas en cadena.</p>
+            </div>
+
+            <div class="glass-card p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 border-t-4 border-brand-success bg-white shadow-sm">
+                <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center mb-6 text-brand-success">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">Escalabilidad Real</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">Una base lista para crecer. Podemos duplicar la carga de usuarios sin reconstruir la plataforma desde cero.</p>
+            </div>
+        </section>
+
+        <section class="relative">
+            <div class="text-center mb-16">
+                <h2 class="text-2xl font-bold text-slate-900">Roadmap de Evolución</h2>
+                <p class="text-slate-500">Planificación estratégica de hitos tecnológicos.</p>
+            </div>
+
+            <div class="relative max-w-4xl mx-auto">
+                <div class="roadmap-line"></div>
+
+                <div class="relative md:flex items-center justify-between mb-12 group">
+                    <div class="order-1 md:w-5/12 text-left md:text-right pl-16 md:pl-0 pr-0 md:pr-10">
+                        <h3 class="text-xl font-bold text-slate-900">Q1: Cimientos Sólidos</h3>
+                        <p class="text-xs font-bold text-brand-primary uppercase tracking-wide mb-2">Orden y Seguridad</p>
+                        <p class="text-sm text-slate-600">Implementación de Cloudflare, cierre de puertos y backups automatizados.</p>
+                    </div>
+                    <div class="absolute left-4 md:left-1/2 md:-translate-x-1/2 bg-brand-primary w-8 h-8 rounded-full border-4 border-white shadow flex items-center justify-center z-10">
+                        <span class="w-2.5 h-2.5 bg-white rounded-full"></span>
+                    </div>
+                    <div class="order-1 md:w-5/12 pl-16 md:pl-10 hidden md:block opacity-60">
+                        <ul class="text-xs text-slate-500 space-y-1">
+                            <li>✔ DNS Autoritativo</li>
+                            <li>✔ SSL Strict</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="relative md:flex items-center justify-between mb-12 group">
+                    <div class="order-1 md:w-5/12 text-right pr-10 hidden md:block opacity-60">
+                        <ul class="text-xs text-slate-500 space-y-1">
+                            <li>✔ Dockerización</li>
+                            <li>✔ DB Separation</li>
+                        </ul>
+                    </div>
+                    <div class="absolute left-4 md:left-1/2 md:-translate-x-1/2 bg-white border-4 border-brand-accent w-8 h-8 rounded-full shadow flex items-center justify-center z-10">
+                        <span class="w-2.5 h-2.5 bg-brand-accent rounded-full"></span>
+                    </div>
+                    <div class="order-1 md:w-5/12 pl-16 md:pl-10">
+                        <h3 class="text-xl font-bold text-slate-900">Q2: Profesionalización</h3>
+                        <p class="text-xs font-bold text-brand-accent uppercase tracking-wide mb-2">Estandarización</p>
+                        <p class="text-sm text-slate-600">Separación estricta de entornos (DEV/TEST/PROD). Reducción de riesgo humano.</p>
+                    </div>
+                </div>
+
+                <div class="relative md:flex items-center justify-between mb-12 group">
+                    <div class="order-1 md:w-5/12 text-left md:text-right pl-16 md:pl-0 pr-0 md:pr-10">
+                        <h3 class="text-xl font-bold text-slate-900">Q3: Madurez Operativa</h3>
+                        <p class="text-xs font-bold text-brand-warning uppercase tracking-wide mb-2">Observabilidad</p>
+                        <p class="text-sm text-slate-600">"Ojos en el sistema". Alertas proactivas, logs centralizados y métricas.</p>
+                    </div>
+                    <div class="absolute left-4 md:left-1/2 md:-translate-x-1/2 bg-white border-4 border-brand-warning w-8 h-8 rounded-full shadow flex items-center justify-center z-10">
+                        <span class="w-2.5 h-2.5 bg-brand-warning rounded-full"></span>
+                    </div>
+                    <div class="order-1 md:w-5/12 pl-16 md:pl-10 hidden md:block text-slate-400 text-xs italic">
+                        "Detectar problemas antes que el cliente."
+                    </div>
+                </div>
+
+                <div class="relative md:flex items-center justify-between group">
+                    <div class="order-1 md:w-5/12 text-right pr-10 hidden md:block text-slate-400 text-xs italic">
+                        Ready for Scale-up.
+                    </div>
+                    <div class="absolute left-4 md:left-1/2 md:-translate-x-1/2 bg-white border-4 border-brand-success w-8 h-8 rounded-full shadow flex items-center justify-center z-10">
+                        <span class="w-2.5 h-2.5 bg-brand-success rounded-full"></span>
+                    </div>
+                    <div class="order-1 md:w-5/12 pl-16 md:pl-10">
+                        <h3 class="text-xl font-bold text-slate-900">Q4: Nivel Empresa</h3>
+                        <p class="text-xs font-bold text-brand-success uppercase tracking-wide mb-2">Resiliencia</p>
+                        <p class="text-sm text-slate-600">Planes de contingencia (Disaster Recovery) y auditoría de seguridad completa.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center bg-white rounded-3xl p-8 shadow-sm border border-slate-200">
+            <div>
+                <h2 class="text-2xl font-bold text-slate-900 mb-6">Estado Actual del Proyecto</h2>
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs font-bold">✓</div>
+                        <span class="text-slate-700 text-sm font-medium">Arquitectura de red definida</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs font-bold">✓</div>
+                        <span class="text-slate-700 text-sm font-medium">Segregación de Infraestructura vs Apps</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs font-bold">✓</div>
+                        <span class="text-slate-700 text-sm font-medium">Onboarding & Git Flow activo</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs font-bold">✓</div>
+                        <span class="text-slate-700 text-sm font-medium">Planificación a 12 meses (Roadmap)</span>
+                    </div>
+                </div>
+
+                <div class="mt-8 p-4 bg-blue-50 border border-blue-100 rounded-xl">
+                    <h4 class="font-bold text-blue-900 text-xs uppercase mb-2">Usos Inmediatos de este Material</h4>
+                    <ul class="text-sm text-blue-800 space-y-2 list-disc list-inside">
+                        <li>Anexo técnico en propuestas comerciales (PDF).</li>
+                        <li>Manual de inducción para nuevos desarrolladores.</li>
+                        <li>Evidencia de "Arquitectura de Sistemas" para tu Portfolio.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center justify-center">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Composición de la Solución</h3>
+                <div class="mermaid">
+                    pie title Solidez del Proyecto
+                        "Seguridad (Cloudflare)" : 30
+                        "Automatización (n8n)" : 25
+                        "Desarrollo (.NET)" : 25
+                        "Procesos (DevOps)" : 20
+                </div>
+                <p class="text-xs text-center text-slate-400 mt-4 max-w-xs">
+                    Un sistema equilibrado: No es solo código; es infraestructura, seguridad y procesos en partes iguales.
+                </p>
+            </div>
+        </section>
+
+        <div class="flex justify-center pt-8">
+            <a href="index.html" class="flex flex-col items-center gap-2 group cursor-pointer transition-transform hover:-translate-y-1">
+                <div class="w-16 h-16 bg-slate-900 rounded-full flex items-center justify-center shadow-xl group-hover:bg-brand-primary transition-colors">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                </div>
+                <span class="text-sm font-bold text-slate-800">Volver al Portal</span>
+            </a>
+        </div>
+
+    </main>
+
+    <footer class="text-center text-slate-400 text-sm py-10 mt-6 bg-slate-50 border-t border-slate-200">
+        <p>&copy; 2025 Quipu Connect. Arquitectura e Ingeniería de Software.</p>
+    </footer>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#3B82F6',
+                primaryTextColor: '#1e293b',
+                primaryBorderColor: '#e2e8f0',
+                lineColor: '#64748b',
+                secondaryColor: '#6366F1',
+                tertiaryColor: '#ffffff',
+                fontFamily: 'Inter'
+            }
+        });
+    </script>
+</body>
+</html>

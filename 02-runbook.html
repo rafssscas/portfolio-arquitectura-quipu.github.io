@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>02 - Runbook Técnico | Quipu Connect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            primary: '#3b82f6',
+                            accent: '#8b5cf6',
+                            success: '#10b981',
+                            warning: '#f59e0b',
+                            danger: '#ef4444'
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #f8fafc; color: #1e293b; }
+        .code-block {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            border: 1px solid #334155;
+        }
+        .mermaid { display: flex; justify-content: center; background: white; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; }
+        .check-item { display: flex; align-items: start; gap: 0.75rem; padding: 0.5rem 0; }
+        .check-box {
+            width: 1.25rem; height: 1.25rem;
+            border: 2px solid #cbd5e1; border-radius: 0.25rem;
+            flex-shrink: 0; margin-top: 0.1rem;
+            display: grid; place-items: center;
+        }
+        /* Simula check marcado visualmente en items completados */
+        .check-item.done .check-box { background-color: #10b981; border-color: #10b981; }
+        .check-item.done .check-box::after { content: '✓'; color: white; font-size: 0.8rem; font-weight: bold; }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-100">
+
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 backdrop-blur-md bg-opacity-90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <a href="index.html" class="flex items-center gap-2 group">
+                    <div class="bg-brand-dark h-8 w-8 rounded flex items-center justify-center text-white font-bold group-hover:bg-brand-primary transition-colors">Q</div>
+                </a>
+                <div class="h-6 w-px bg-slate-300"></div>
+                <div class="flex flex-col">
+                    <span class="text-xs text-slate-500 font-medium">Módulo 02</span>
+                    <span class="text-sm font-bold text-slate-800 leading-none">Runbook Técnico</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <a href="01-architecture.html" class="hidden md:flex text-sm font-medium text-slate-500 hover:text-brand-primary transition-colors items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    Anterior
+                </a>
+                <a href="03-onboarding.html" class="bg-brand-primary hover:bg-blue-600 text-white text-xs px-4 py-2 rounded-full font-semibold transition-all shadow-sm flex items-center gap-2">
+                    Siguiente
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12 opacity-0 animate-fade-in-up">
+
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-200 pb-8">
+            <div>
+                <span class="inline-block py-1 px-3 rounded-full bg-indigo-50 text-indigo-600 text-xs font-bold tracking-wider uppercase mb-3">DevOps Operations</span>
+                <h1 class="text-3xl font-bold text-slate-900">Configuración & Despliegue</h1>
+                <p class="text-slate-500 mt-2">Guía estandarizada para replicar infraestructura sin "magia".</p>
+            </div>
+            <div class="flex items-center gap-2 bg-emerald-50 text-emerald-700 px-4 py-2 rounded-lg border border-emerald-100 text-sm font-medium">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Protocolo Aprobado v1.0
+            </div>
+        </header>
+
+        <div class="bg-blue-50 border border-blue-100 rounded-xl p-6 flex gap-4 items-start shadow-sm">
+            <div class="p-2 bg-blue-100 rounded-lg text-blue-600 mt-1">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <div>
+                <h3 class="font-bold text-blue-900">Objetivo del Runbook</h3>
+                <p class="text-sm text-blue-800 mt-1 leading-relaxed">
+                    Este documento es la fuente de verdad. Sigue estos pasos exactos para configurar nuevos entornos. 
+                    El objetivo es eliminar la improvisación manual y garantizar que el VPS, Cloudflare y los servidores Windows funcionen como un reloj suizo.
+                </p>
+            </div>
+        </div>
+
+        <section class="space-y-6">
+            <div class="flex items-center gap-3 pb-2 border-b border-slate-200">
+                <div class="bg-slate-200 text-slate-600 font-mono px-2 rounded text-sm font-bold">2.1</div>
+                <h2 class="text-2xl font-bold text-slate-800">Cloudflare & Gestión de Dominios</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="font-bold text-slate-900 mb-4 flex items-center gap-2">
+                            <span class="w-2 h-2 bg-orange-500 rounded-full"></span>
+                            A) Alta de Zonas DNS
+                        </h3>
+                        <div class="space-y-2">
+                            <div class="check-item"><div class="check-box"></div> <span class="text-sm text-slate-600">Agregar <code class="bg-slate-100 px-1 rounded text-orange-600 font-mono text-xs">quipu-connect.com</code></span></div>
+                            <div class="check-item"><div class="check-box"></div> <span class="text-sm text-slate-600">Agregar <code class="bg-slate-100 px-1 rounded text-orange-600 font-mono text-xs">quipu-ia.store</code></span></div>
+                            <div class="check-item"><div class="check-box"></div> <span class="text-sm text-slate-600">HostGator: Actualizar Nameservers</span></div>
+                            <div class="check-item done"><div class="check-box"></div> <span class="text-sm font-medium text-emerald-600">Estado esperado: Active</span></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="font-bold text-slate-900 mb-4 flex items-center gap-2">
+                            <span class="w-2 h-2 bg-emerald-500 rounded-full"></span>
+                            B) SSL/TLS & Seguridad
+                        </h3>
+                        <div class="space-y-2">
+                            <div class="check-item"><div class="check-box"></div> <span class="text-sm text-slate-600">Modo SSL: <strong>Full (Strict)</strong></span></div>
+                            <div class="check-item"><div class="check-box"></div> <span class="text-sm text-slate-600">Edge Certificates: <strong>Always Use HTTPS ON</strong></span></div>
+                            <div class="check-item"><div class="check-box"></div> <span class="text-sm text-slate-600">Access: Habilitar login para <code>n8n.quipu-ia.store</code></span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="bg-amber-50 border-l-4 border-amber-500 p-5 rounded-r-lg">
+                        <h4 class="text-sm font-bold text-amber-800 uppercase tracking-wider mb-2 flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            DevOps Review
+                        </h4>
+                        <ul class="text-sm text-amber-900 space-y-2 list-disc list-inside">
+                            <li><strong>Full (Strict):</strong> Obligatorio. Encripta el tráfico desde Cloudflare hasta nuestro servidor.</li>
+                            <li><strong>HSTS Warning:</strong> No activar hasta tener 1 mes de estabilidad. Riesgo de bloqueo.</li>
+                            <li><strong>Zero Trust:</strong> Cloudflare Access reemplaza la necesidad de VPN para admins.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-900 text-slate-300 p-6 rounded-xl font-mono text-xs leading-relaxed shadow-lg">
+                        <p class="text-slate-500 mb-2 border-b border-slate-700 pb-1">// Estructura DNS Final</p>
+                        <ul class="space-y-3">
+                            <li class="flex justify-between">
+                                <span class="text-indigo-400">quipu-ia.store</span>
+                                <span>Infra & Admin</span>
+                            </li>
+                            <li class="pl-4 text-slate-400">↳ n8n <span class="opacity-50">(Workflow)</span></li>
+                            <li class="pl-4 text-slate-400">↳ monitor <span class="opacity-50">(Health)</span></li>
+                            
+                            <li class="flex justify-between pt-2">
+                                <span class="text-blue-400">quipu-connect.com</span>
+                                <span>Negocio</span>
+                            </li>
+                            <li class="pl-4 text-slate-400">↳ app <span class="opacity-50">(Gateway)</span></li>
+                            <li class="pl-4 text-slate-400">↳ otani <span class="opacity-50">(Cliente A)</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-6">
+            <div class="flex items-center gap-3 pb-2 border-b border-slate-200">
+                <div class="bg-slate-200 text-slate-600 font-mono px-2 rounded text-sm font-bold">2.2</div>
+                <h2 class="text-2xl font-bold text-slate-800">VPS Linux (HostGator/Ubuntu)</h2>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-3">
+                    
+                    <div class="lg:col-span-2 p-6 space-y-6 border-r border-slate-100">
+                        <div>
+                            <h3 class="font-bold text-slate-900 mb-3">A. Hardening & Firewall</h3>
+                            <div class="code-block">
+# 1. Actualizar sistema
+apt update && apt -y upgrade
+
+# 2. Instalar básicos
+apt -y install ufw fail2ban curl git
+
+# 3. Configurar Firewall (CRÍTICO: SSH primero)
+ufw allow OpenSSH
+ufw allow 80/tcp
+ufw allow 443/tcp
+ufw enable
+
+# 4. Fail2Ban
+systemctl enable --now fail2ban
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="font-bold text-slate-900 mb-3">B. Docker & n8n Setup</h3>
+                            <div class="code-block">
+# Instalar Docker
+curl -fsSL https://get.docker.com | sh
+usermod -aG docker $USER
+
+# Estructura
+mkdir -p /opt/n8n
+# Crear docker-compose.yml y .env aquí
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 bg-slate-50 space-y-6">
+                        <div>
+                            <h4 class="font-bold text-xs text-slate-500 uppercase tracking-wider mb-4">Checklist de Entrega</h4>
+                            <div class="space-y-3">
+                                <div class="check-item"><div class="check-box"></div> <span class="text-sm">UFW Activo (22, 80, 443)</span></div>
+                                <div class="check-item"><div class="check-box"></div> <span class="text-sm">Docker Engine Running</span></div>
+                                <div class="check-item"><div class="check-box"></div> <span class="text-sm">Volumen Persistente</span></div>
+                                <div class="check-item"><div class="check-box"></div> <span class="text-sm">Cron de Backups</span></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-red-50 border border-red-100 p-4 rounded-lg text-xs text-red-800">
+                            <strong>⚠️ PELIGRO CRÍTICO:</strong>
+                            <br>Nunca habilites UFW (<code>ufw enable</code>) sin antes ejecutar <code>ufw allow OpenSSH</code>. 
+                            <br><br>Si lo olvidas, perderás acceso SSH y requerirás consola VNC.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-6">
+            <div class="flex items-center gap-3 pb-2 border-b border-slate-200">
+                <div class="bg-slate-200 text-slate-600 font-mono px-2 rounded text-sm font-bold">2.3</div>
+                <h2 class="text-2xl font-bold text-slate-800">Windows Server & SQL On-Premise</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h3 class="font-bold text-slate-800 mb-4 text-sm uppercase tracking-wide text-center">Flujo de Conexión Segura (Tunnel)</h3>
+                    <div class="mermaid">
+                        sequenceDiagram
+                            participant User as Usuario
+                            participant CF as Cloudflare
+                            participant Tun as Tunnel
+                            participant IIS as IIS (.NET)
+                            participant SQL as SQL Server
+                            
+                            User->>CF: HTTPS Request
+                            CF->>Tun: Encriptado
+                            Tun->>IIS: HTTP Localhost
+                            IIS->>SQL: LAN/1433 (Privado)
+                            SQL-->>IIS: Data
+                            IIS-->>Tun: HTML
+                            Tun-->>CF: Encriptado
+                            CF-->>User: Response
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-white border-l-4 border-brand-primary p-5 shadow-sm rounded-r-xl">
+                        <h4 class="font-bold text-brand-primary mb-2">A) IIS Web Server</h4>
+                        <ul class="list-disc list-inside text-sm text-slate-600 space-y-1">
+                            <li>1 AppPool por Sitio (Aislamiento).</li>
+                            <li>Identidad con permisos mínimos.</li>
+                            <li>Ruta física clara: <code>C:\inetpub\wwwroot\client</code>.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white border-l-4 border-brand-danger p-5 shadow-sm rounded-r-xl">
+                        <h4 class="font-bold text-brand-danger mb-2">B) SQL Server Security</h4>
+                        <ul class="list-disc list-inside text-sm text-slate-600 space-y-1">
+                            <li><strong>PROHIBIDO:</strong> Exponer puerto 1433 a WAN.</li>
+                            <li><strong>PROHIBIDO:</strong> Usar <code>sa</code> en apps.</li>
+                            <li>Crear logins específicos: <code>usr_otani</code>.</li>
+                            <li>Backups offsite obligatorios.</li>
+                        </ul>
+                    </div>
+                    
+                    <p class="text-xs text-slate-400 italic mt-2 text-center">
+                        * El uso de Cloudflare Tunnel elimina la necesidad de abrir puertos en el router del proveedor de internet.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-slate-900 text-white rounded-2xl p-8 lg:p-10 text-center relative overflow-hidden mt-8 shadow-2xl">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-gradient-to-b from-blue-900/20 to-transparent pointer-events-none"></div>
+
+            <h2 class="text-2xl font-bold mb-8 relative z-10">Estado Final Esperado (Definition of Done)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
+                <div class="p-6 bg-slate-800/50 rounded-xl border border-slate-700 backdrop-blur-sm">
+                    <div class="text-brand-success font-bold text-xl mb-2 flex justify-center"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                    <div class="font-bold mb-1">100% Cloudflare</div>
+                    <p class="text-xs text-slate-400">DNS, SSL y WAF gestionando todo el tráfico.</p>
+                </div>
+                <div class="p-6 bg-slate-800/50 rounded-xl border border-slate-700 backdrop-blur-sm">
+                    <div class="text-brand-success font-bold text-xl mb-2 flex justify-center"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg></div>
+                    <div class="font-bold mb-1">Zero Open Ports</div>
+                    <p class="text-xs text-slate-400">DB e IIS ocultos tras túneles.</p>
+                </div>
+                <div class="p-6 bg-slate-800/50 rounded-xl border border-slate-700 backdrop-blur-sm">
+                    <div class="text-brand-success font-bold text-xl mb-2 flex justify-center"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg></div>
+                    <div class="font-bold mb-1">Automated Ops</div>
+                    <p class="text-xs text-slate-400">Backups y n8n corriendo.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4 pt-10 border-t border-slate-200">
+            <a href="01-architecture.html" class="flex items-center gap-3 px-6 py-3 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-brand-primary transition-colors group">
+                <svg class="w-5 h-5 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                <div class="text-left">
+                    <span class="block text-xs text-slate-400">Anterior</span>
+                    <span class="font-bold">Arquitectura</span>
+                </div>
+            </a>
+            
+            <a href="03-onboarding.html" class="flex items-center gap-3 px-6 py-3 rounded-lg bg-slate-900 text-white hover:bg-brand-primary transition-colors shadow-lg hover:shadow-xl group">
+                <div class="text-right">
+                    <span class="block text-xs text-slate-400 group-hover:text-blue-200">Siguiente</span>
+                    <span class="font-bold">Onboarding & Git</span>
+                </div>
+                <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+        </div>
+
+    </main>
+
+    <footer class="text-center text-slate-400 text-sm py-8 mt-6 bg-slate-50 border-t border-slate-200">
+        <p>&copy; 2025 Quipu Connect Engineering. Documento Operativo Interno.</p>
+    </footer>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#e0f2fe',
+                edgeLabelBackground: '#ffffff',
+                tertiaryColor: '#f1f5f9'
+            }
+        });
+    </script>
+</body>
+</html>

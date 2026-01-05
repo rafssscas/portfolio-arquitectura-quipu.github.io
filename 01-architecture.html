@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>01 - Arquitectura de Sistemas | Quipu Connect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            primary: '#3b82f6',
+                            accent: '#8b5cf6',
+                            success: '#10b981'
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #f8fafc; color: #1e293b; }
+        .mermaid { display: flex; justify-content: center; background: white; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; }
+        /* Scrollbar suave para diagramas anchos */
+        .diagram-container { overflow-x: auto; }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-100">
+
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 backdrop-blur-md bg-opacity-90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <a href="index.html" class="flex items-center gap-2 group">
+                    <div class="bg-brand-dark h-8 w-8 rounded flex items-center justify-center text-white font-bold group-hover:bg-brand-primary transition-colors">Q</div>
+                </a>
+                <div class="h-6 w-px bg-slate-300"></div>
+                <div class="flex flex-col">
+                    <span class="text-xs text-slate-500 font-medium">Módulo 01</span>
+                    <span class="text-sm font-bold text-slate-800 leading-none">Arquitectura de Sistemas</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="text-sm font-medium text-slate-500 hover:text-brand-primary transition-colors flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    <span class="hidden sm:inline">Portal</span>
+                </a>
+                <a href="02-runbook.html" class="bg-brand-primary hover:bg-blue-600 text-white text-xs px-4 py-2 rounded-full font-semibold transition-all shadow-sm flex items-center gap-2">
+                    Siguiente
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16 opacity-0 animate-fade-in-up">
+
+        <header class="text-center max-w-3xl mx-auto mb-10">
+            <span class="inline-block py-1 px-3 rounded-full bg-blue-50 text-blue-600 text-xs font-bold tracking-wider uppercase mb-3">Core Infrastructure</span>
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Arquitectura de Red Híbrida</h1>
+            <p class="text-lg text-slate-500">
+                Diseño detallado de la segregación entre servicios productivos (.NET) y gestión interna (n8n), protegidos por Cloudflare Zero Trust.
+            </p>
+        </header>
+
+        <section class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200">
+            <div class="flex items-center gap-3 mb-6 border-b border-slate-100 pb-4">
+                <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold">A</div>
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Vista Lógica de Negocio</h2>
+                    <p class="text-sm text-slate-500">Flujo simplificado para stakeholders.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 diagram-container">
+                    <div class="mermaid">
+                        graph LR
+                            subgraph CLIENTES ["USUARIOS / CLIENTES"]
+                                U[Usuario Final]
+                            end
+
+                            subgraph ADMIN ["EQUIPO INTERNO"]
+                                A[Admin / Dev]
+                            end
+
+                            subgraph PUBLIC ["ACCESO PÚBLICO"]
+                                QC(quipu-connect.com)
+                                QI(quipu-ia.store)
+                            end
+
+                            subgraph CLOUD ["CLOUDFLARE LAYER"]
+                                CF_WAF{{Seguridad & DNS}}
+                            end
+
+                            subgraph INFRA ["INFRAESTRUCTURA"]
+                                APP[Servidor .NET / IIS]
+                                DB[(SQL Server)]
+                                VPS[VPS n8n / Monitor]
+                            end
+
+                            U --> QC
+                            A --> QI
+                            QC --> CF_WAF
+                            QI --> CF_WAF
+                            CF_WAF -->|Apps Productivas| APP
+                            CF_WAF -->|Automatización| VPS
+                            APP --> DB
+
+                            style CF_WAF fill:#f59e0b,stroke:#d97706,color:white
+                            style APP fill:#3b82f6,stroke:#2563eb,color:white
+                            style DB fill:#3b82f6,stroke:#2563eb,color:white
+                            style VPS fill:#8b5cf6,stroke:#7c3aed,color:white
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-gradient-to-br from-emerald-50 to-white p-6 rounded-xl border border-emerald-100 shadow-sm">
+                        <h3 class="font-bold text-emerald-800 text-lg mb-4 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            Puntos Clave
+                        </h3>
+                        <ul class="space-y-4 text-sm text-slate-700">
+                            <li class="flex gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 flex-shrink-0"></span>
+                                <span><strong>Aislamiento total:</strong> Los clientes nunca tocan la infraestructura física directamente.</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 flex-shrink-0"></span>
+                                <span><strong>Shield Activo:</strong> El 100% del tráfico es purificado por Cloudflare antes de entrar.</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 flex-shrink-0"></span>
+                                <span><strong>Segregación:</strong> División física entre negocio (.NET) y administración (IA/n8n).</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-50 rounded-bl-full -mr-8 -mt-8 opacity-50"></div>
+            
+            <div class="flex items-center gap-3 mb-6 border-b border-slate-100 pb-4 relative z-10">
+                <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold">B</div>
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Arquitectura Técnica (DevOps View)</h2>
+                    <p class="text-sm text-slate-500">Detalle de túneles, Docker y conectividad privada.</p>
+                </div>
+            </div>
+
+            <div class="mermaid">
+                graph TD
+                    subgraph INTERNET ["WAN / INTERNET"]
+                        DOM1[quipu-connect.com]
+                        DOM2[quipu-ia.store]
+                    end
+
+                    subgraph CF ["CLOUDFLARE ECOSYSTEM"]
+                        DNS[DNS + SSL]
+                        WAF[WAF Firewall]
+                        ACCESS[Zero Trust Access]
+                        TUN[Cloudflare Tunnel]
+                    end
+
+                    subgraph ONPREM ["ON-PREMISE (Local Windows)"]
+                        IIS[IIS Server / .NET Apps]
+                        SQL[(SQL Server Local)]
+                        CON_PRIV[Conexión Privada]
+                    end
+
+                    subgraph CLOUD_VPS ["VPS HOSTGATOR (Linux)"]
+                        DOCKER[Docker Containers]
+                        N8N[n8n Automation]
+                    end
+
+                    DOM1 --> DNS
+                    DOM2 --> DNS
+                    DNS --> WAF
+                    WAF --> TUN
+                    WAF --> ACCESS
+                    ACCESS --> TUN
+
+                    TUN -.->|Túnel Seguro SSL| IIS
+                    TUN -.->|Túnel Seguro SSL| DOCKER
+
+                    DOCKER --> N8N
+                    IIS --> CON_PRIV
+                    CON_PRIV --> SQL
+
+                    style CF fill:#fffbeb,stroke:#d97706,stroke-width:2px,stroke-dasharray: 5 5
+                    style ONPREM fill:#eff6ff,stroke:#3b82f6,stroke-width:2px
+                    style CLOUD_VPS fill:#f5f3ff,stroke:#7c3aed,stroke-width:2px
+                    style SQL fill:#1e293b,stroke:#000,color:#fff
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-md transition-shadow">
+                <div class="bg-blue-600 px-6 py-4 flex justify-between items-center">
+                    <h3 class="text-white font-bold text-lg">quipu-connect.com</h3>
+                    <span class="bg-blue-500 text-blue-50 text-xs px-2 py-1 rounded border border-blue-400 font-mono">PROD / CLIENTES</span>
+                </div>
+                <div class="p-6">
+                    <p class="text-slate-600 text-sm mb-4">Dominio principal para la operación de negocio y aplicaciones productivas.</p>
+                    
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Subdominios</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center justify-between p-2 bg-slate-50 rounded group hover:bg-blue-50 transition-colors">
+                            <code class="text-blue-700 font-mono text-sm">app.</code>
+                            <span class="text-xs text-slate-500 group-hover:text-blue-600">Core System</span>
+                        </li>
+                        <li class="flex items-center justify-between p-2 bg-slate-50 rounded group hover:bg-blue-50 transition-colors">
+                            <code class="text-blue-700 font-mono text-sm">otani.</code>
+                            <span class="text-xs text-slate-500 group-hover:text-blue-600">Cliente Retail</span>
+                        </li>
+                        <li class="flex items-center justify-between p-2 bg-slate-50 rounded group hover:bg-blue-50 transition-colors">
+                            <code class="text-blue-700 font-mono text-sm">cear.</code>
+                            <span class="text-xs text-slate-500 group-hover:text-blue-600">Cliente Deportivo</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-md transition-shadow">
+                <div class="bg-indigo-600 px-6 py-4 flex justify-between items-center">
+                    <h3 class="text-white font-bold text-lg">quipu-ia.store</h3>
+                    <span class="bg-indigo-500 text-indigo-50 text-xs px-2 py-1 rounded border border-indigo-400 font-mono">INTERNAL / OPS</span>
+                </div>
+                <div class="p-6">
+                    <p class="text-slate-600 text-sm mb-4">Dominio reservado para orquestación y herramientas técnicas.</p>
+                    <div class="bg-amber-50 text-amber-800 text-xs p-2 rounded mb-4 border border-amber-200 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        <strong>Privado:</strong> No publicitar. Acceso restringido.
+                    </div>
+
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Subdominios</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center justify-between p-2 bg-slate-50 rounded group hover:bg-indigo-50 transition-colors">
+                            <code class="text-indigo-700 font-mono text-sm">n8n.</code>
+                            <span class="text-xs text-slate-500 group-hover:text-indigo-600">Workflow Engine</span>
+                        </li>
+                        <li class="flex items-center justify-between p-2 bg-slate-50 rounded group hover:bg-indigo-50 transition-colors">
+                            <code class="text-indigo-700 font-mono text-sm">monitor.</code>
+                            <span class="text-xs text-slate-500 group-hover:text-indigo-600">Health Checks</span>
+                        </li>
+                        <li class="flex items-center justify-between p-2 bg-slate-50 rounded group hover:bg-indigo-50 transition-colors">
+                            <code class="text-indigo-700 font-mono text-sm">admin.</code>
+                            <span class="text-xs text-slate-500 group-hover:text-indigo-600">Backoffice</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-brand-dark text-slate-300 rounded-3xl p-8 lg:p-12 shadow-2xl overflow-hidden relative">
+            <div class="absolute top-0 right-0 -mt-10 -mr-10 w-64 h-64 bg-brand-primary opacity-10 rounded-full blur-3xl"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 relative z-10">
+                
+                <div>
+                    <h3 class="text-2xl text-white font-bold mb-6 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                        Seguridad Perimetral
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex gap-4 p-4 rounded-xl hover:bg-white/5 transition-colors">
+                            <div class="w-12 h-12 rounded bg-slate-800 flex items-center justify-center flex-shrink-0 border border-slate-700 text-orange-500 font-bold">CF</div>
+                            <div>
+                                <h4 class="text-white font-semibold">Cloudflare Shield</h4>
+                                <p class="text-sm mt-1 text-slate-400">DNS gestionado, HTTPS automático (SSL), WAF activo y protección DDoS antes de que la petición toque el servidor.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 p-4 rounded-xl hover:bg-white/5 transition-colors">
+                            <div class="w-12 h-12 rounded bg-slate-800 flex items-center justify-center flex-shrink-0 border border-slate-700 text-blue-500 font-bold">SQL</div>
+                            <div>
+                                <h4 class="text-white font-semibold">Base de Datos Blindada</h4>
+                                <p class="text-sm mt-1 text-slate-400">SQL Server <strong>NO</strong> está expuesto a internet. Accesible solo vía túnel privado, IP local o VPN futura.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl text-white font-bold mb-6 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                        Decisiones de Arquitectura
+                    </h3>
+
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 bg-slate-800/50 p-3 rounded border border-slate-700">
+                            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Separación de dominios (Productivo vs Gestión)</span>
+                        </li>
+                        <li class="flex items-center gap-3 bg-slate-800/50 p-3 rounded border border-slate-700">
+                            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Centralización de seguridad en Cloudflare</span>
+                        </li>
+                        <li class="flex items-center gap-3 bg-slate-800/50 p-3 rounded border border-slate-700">
+                            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Estrategia de DB local temporal con miras a escalar</span>
+                        </li>
+                        <li class="flex items-center gap-3 bg-slate-800/50 p-3 rounded border border-slate-700">
+                            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Diseño orientado al Onboarding y Escalado</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4 pt-10 border-t border-slate-200">
+            <a href="index.html" class="text-slate-500 hover:text-slate-800 font-medium flex items-center gap-2 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                Volver al Menú Principal
+            </a>
+            <a href="02-runbook.html" class="bg-slate-900 hover:bg-brand-primary text-white px-8 py-4 rounded-xl font-bold shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all flex items-center gap-3 group">
+                <div>
+                    <span class="block text-xs font-normal text-slate-400 group-hover:text-blue-200">Siguiente Documento</span>
+                    <span>Ir al Runbook Técnico</span>
+                </div>
+                <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </a>
+        </div>
+
+    </main>
+
+    <footer class="text-center text-slate-400 text-sm py-8 mt-12 bg-slate-50 border-t border-slate-200">
+        <p>&copy; 2025 Quipu Connect Architecture Team.</p>
+    </footer>
+
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                fontFamily: 'Inter',
+                primaryColor: '#e0f2fe',
+                edgeLabelBackground: '#ffffff',
+                tertiaryColor: '#f1f5f9'
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering Portal | Quipu Connect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: { dark: '#0f172a', primary: '#3b82f6' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hover-card { transition: all 0.3s ease; }
+        .hover-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-100">
+
+    <div class="bg-brand-dark text-white pt-20 pb-32 relative overflow-hidden">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-blue-600 rounded-full blur-3xl opacity-20"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-64 h-64 bg-indigo-600 rounded-full blur-3xl opacity-20"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-medium text-blue-400 mb-6">
+                <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                Systems Online
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6">
+                Quipu Connect <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">Engineering</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                Documentación técnica centralizada, estándares de arquitectura y roadmap estratégico. 
+                Diseñado por Rafael Castro, CTO & Lead Architect.
+            </p>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-6 -mt-20 relative z-20 pb-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <a href="./01-architecture.html" class="bg-white rounded-2xl p-8 border border-slate-200 shadow-lg hover-card group flex flex-col h-full">
+                <div class="flex items-start justify-between mb-6">
+                    <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                    </div>
+                    <span class="bg-slate-100 text-slate-600 text-xs font-bold px-2 py-1 rounded uppercase tracking-wide">Core</span>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">Arquitectura & Red</h3>
+                <p class="text-slate-500 mb-6 flex-grow">
+                    Diagramas técnicos de la infraestructura híbrida (Cloudflare + VPS + On-Premise). Definición de dominios, seguridad perimetral y flujo de datos.
+                </p>
+                <div class="flex items-center text-blue-600 font-semibold text-sm">
+                    Ver Documentación <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                </div>
+            </a>
+
+            <a href="./02-runbook.html" class="bg-white rounded-2xl p-8 border border-slate-200 shadow-lg hover-card group flex flex-col h-full">
+                <div class="flex items-start justify-between mb-6">
+                    <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                    </div>
+                    <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2 py-1 rounded uppercase tracking-wide">Ops</span>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-900 mb-2 group-hover:text-indigo-600 transition-colors">Runbook Técnico</h3>
+                <p class="text-slate-500 mb-6 flex-grow">
+                    Checklist paso a paso para despliegues y configuración. Incluye setup de VPS, hardening de seguridad, Docker y gestión de SSL.
+                </p>
+                <div class="flex items-center text-indigo-600 font-semibold text-sm">
+                    Ver Guía Operativa <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                </div>
+            </a>
+
+            <a href="./03-onboarding.html" class="bg-white rounded-2xl p-8 border border-slate-200 shadow-lg hover-card group flex flex-col h-full">
+                <div class="flex items-start justify-between mb-6">
+                    <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    </div>
+                    <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-2 py-1 rounded uppercase tracking-wide">Team</span>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-900 mb-2 group-hover:text-emerald-600 transition-colors">Onboarding & Git Flow</h3>
+                <p class="text-slate-500 mb-6 flex-grow">
+                    Estándares de desarrollo, gestión de ramas (Git Flow), y definición estricta de entornos DEV / TEST / PROD.
+                </p>
+                <div class="flex items-center text-emerald-600 font-semibold text-sm">
+                    Ver Procesos <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                </div>
+            </a>
+
+            <a href="./04-strategy.html" class="bg-white rounded-2xl p-8 border border-slate-200 shadow-lg hover-card group flex flex-col h-full">
+                <div class="flex items-start justify-between mb-6">
+                    <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    </div>
+                    <span class="bg-amber-100 text-amber-700 text-xs font-bold px-2 py-1 rounded uppercase tracking-wide">Business</span>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-900 mb-2 group-hover:text-amber-600 transition-colors">Estrategia & Roadmap</h3>
+                <p class="text-slate-500 mb-6 flex-grow">
+                    Visión ejecutiva a 12 meses. Propuesta de valor para clientes, planes de seguridad y maduración tecnológica (Q1-Q4).
+                </p>
+                <div class="flex items-center text-amber-600 font-semibold text-sm">
+                    Ver Estrategia <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                </div>
+            </a>
+
+        </div>
+
+        <div class="mt-16 border-t border-slate-200 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-slate-500">
+            <p>© 2025 Quipu Connect. Todos los derechos reservados.</p>
+            <div class="flex items-center gap-4 mt-4 md:mt-0">
+                <span>Versión del Portafolio: 1.0.0</span>
+                <span class="hidden md:inline text-slate-300">|</span>
+                <a href="https://quipu-connect.com" class="hover:text-blue-600 transition">Volver al sitio principal</a>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
